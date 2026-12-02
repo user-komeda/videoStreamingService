@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	ariga.io/atlas-provider-gorm v0.6.1
 	github.com/alfg/mp4 v0.0.0-20210728035756-55ea58c08aeb
-	github.com/alicebob/miniredis/v2 v2.40.0
+	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/aws/aws-sdk-go-v2 v1.48.2
 	github.com/aws/aws-sdk-go-v2/config v1.33.23
 	github.com/aws/aws-sdk-go-v2/credentials v1.21.5
