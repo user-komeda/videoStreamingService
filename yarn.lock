@@ -11383,9 +11383,9 @@ __metadata:
   linkType: hard
 
 "tailwind-merge@npm:^3.7.0":
-  version: 3.7.1
-  resolution: "tailwind-merge@npm:3.7.1"
-  checksum: 10c0/ff35907809ab2712a652fc9a9dfa89a215bb0f7a8065071cffc806076d7a143dc2ed8271be84b98d31004984b5dfdca7ec2276d121085322e55abe68b4e80ac5
+  version: 3.7.2
+  resolution: "tailwind-merge@npm:3.7.2"
+  checksum: 10c0/a949aea0767e6e13f2854d947c41f8a6085989d718b7e798b70029cfd9593b0223460a66489786ab93b91e6e6d69547c158ac74f08954b1d4193603d057eee2a
   languageName: node
   linkType: hard
 
