@@ -1662,27 +1662,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@orval/angular@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/angular@npm:8.50.0"
+"@orval/angular@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/angular@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-  checksum: 10c0/0e94d2ef1143c51dfdd78c5e95dc3eb178b08a112578eebc78b35076e1a96daa55b3f6f25e90685497dcbbe659b545595eab31088ef1c43181dfc393f876b8cd
+    "@orval/core": "npm:8.54.0"
+  checksum: 10c0/1e77f47b5ed5c1c074d76d5a62431f655d46be2a92c3e0931b44ece0c71894e7ac5698292d2b199eda20c11ede37901e6b601181a7aefe3d9f3fa053eeedd5af
   languageName: node
   linkType: hard
 
-"@orval/axios@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/axios@npm:8.50.0"
+"@orval/axios@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/axios@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-  checksum: 10c0/02e7f251be3fcd365537fdaf85604a54789b97adece064c94a8a54e5a33dee8890d267c014973e39ddc3a3e894de77a5593a29c0e07f4a7e0adb746e1d5b878c
+    "@orval/core": "npm:8.54.0"
+  checksum: 10c0/6d59fe6d4a7526013c82fa8cea08313e0ecb0f39291c51fc1ecc3b368dc575a6aae71f06f9ba6713813768024b1b96b5bc119e72799495af04bd19afc57d9090
   languageName: node
   linkType: hard
 
-"@orval/core@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/core@npm:8.50.0"
+"@orval/core@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/core@npm:8.54.0"
   dependencies:
     "@scalar/openapi-types": "npm:0.9.8"
     acorn: "npm:^8.15.0"
@@ -1691,6 +1691,7 @@ __metadata:
     esutils: "npm:2.0.3"
     jiti: "npm:^2.6.1"
     jsesc: "npm:^3.0.0"
+    oxc-parser: "npm:^0.159.0"
     tinyglobby: "npm:^0.2.16"
   peerDependencies:
     "@faker-js/faker": ">=8"
@@ -1700,65 +1701,65 @@ __metadata:
       optional: true
     "@modelcontextprotocol/server":
       optional: true
-  checksum: 10c0/75bcaa1e852ef85cbcc239d1ccdd5107d5f71fd5dd66ce2611a83b639037836cfc4ae6242cbcc77f30c1839aa1210b47b2cf253c53f7f46ee1f4520ae584a36a
+  checksum: 10c0/f7f473adba0200cf3c06d27b48d022b0d044f58873ed86c1e0fbb951e126712d265aee7f94eb9e904be14f8b29c5f52c5e455d7a114cae1419a754dea8062d60
   languageName: node
   linkType: hard
 
-"@orval/effect@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/effect@npm:8.50.0"
+"@orval/effect@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/effect@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
   peerDependencies:
     effect: ">=3"
   peerDependenciesMeta:
     effect:
       optional: true
-  checksum: 10c0/2f90d2c6032db27474157d0589d1015775ded38fdac726ebda5f9734ef9a089007b26667b7f7f74e47357b633dfb5dd733a56fea4c80418c9797c5552b96d88c
+  checksum: 10c0/b5ec3c73b6e2b9dafe2023d72a03f1362fcb128d6d2cde52408649fef913b88a28fd954f2fd88aa0c49b6ba8dca8803afbac610be1ea4ef4f29ac9649d189b9c
   languageName: node
   linkType: hard
 
-"@orval/fetch@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/fetch@npm:8.50.0"
+"@orval/fetch@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/fetch@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-  checksum: 10c0/cfc293dd35034e9e46febadca15af975f8ccd0b778fd10a70dfe1f7ed060fd106dea7141e4257f97a062f4b976148e93747ecb0b78218ff58eda7f4e30cb330b
+    "@orval/core": "npm:8.54.0"
+  checksum: 10c0/2b1386cf362f1b513a5ff17f752fff2b4a8ef666c72cdfb1d690e81965f56ea625d228c309c2120ffa0ba7b30e61ae0ed7ba6d8cb9c033b5026e315ea88cacdd
   languageName: node
   linkType: hard
 
-"@orval/hono@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/hono@npm:8.50.0"
+"@orval/hono@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/hono@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-    "@orval/zod": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
+    "@orval/zod": "npm:8.54.0"
     oxc-parser: "npm:^0.159.0"
-  checksum: 10c0/c3e7971660d00a7d2d9141ea0fca73725b7833c4b418ff851c12b85ce8fa84f2463b7d3502917e08c841b9fab70377805316f8ac2681787b5b19f7f63e4c8e0a
+  checksum: 10c0/38dbef59be08f7ed51755f2b8c762938e6592ad5f17a09c25ed65ef507db187857f19965646ee3f90512b4270e2472d7aa6fc53341e4d2674d1b005cdf226bf8
   languageName: node
   linkType: hard
 
-"@orval/mcp@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/mcp@npm:8.50.0"
+"@orval/mcp@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/mcp@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-    "@orval/fetch": "npm:8.50.0"
-    "@orval/zod": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
+    "@orval/fetch": "npm:8.54.0"
+    "@orval/zod": "npm:8.54.0"
   peerDependencies:
     "@modelcontextprotocol/server": ">=2"
   peerDependenciesMeta:
     "@modelcontextprotocol/server":
       optional: true
-  checksum: 10c0/d1c22e425005424445a7faa14286e56dffa6ceea7edef7b8c6f1279081a9ae13f404986360e4242edbc5d4caa221405143a666a1e6e77a638fe643a9f05772ed
+  checksum: 10c0/03d04b95e46d94e7900361ea28ea81d2c1d1d60bebce34b54da74b1ca8d685a17c731fa36bf32a733a6866afb549354aec963d5dd56e6275b6a6cd1f6cb0248c
   languageName: node
   linkType: hard
 
-"@orval/mock@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/mock@npm:8.50.0"
+"@orval/mock@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/mock@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
   peerDependencies:
     "@faker-js/faker": ">=8"
     msw: ">=2"
@@ -1767,32 +1768,32 @@ __metadata:
       optional: true
     msw:
       optional: true
-  checksum: 10c0/e9872ba7528e1bd66874688a158d4effa1d433682889a1e68c44281f9f73595e528d485cae0631598c94943fee7a998966d6261b40bf36817bdab2a66608f3a0
+  checksum: 10c0/e5768fca7bd852e328337e511c92e58acdcc48219338cc25046f62c1bb15747aa05ac2301d89ccc6c0532bc987839b4e6e5219c6894afbea1bc32838d0b4a49a
   languageName: node
   linkType: hard
 
-"@orval/pinia-colada@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/pinia-colada@npm:8.50.0"
+"@orval/pinia-colada@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/pinia-colada@npm:8.54.0"
   dependencies:
-    "@orval/axios": "npm:8.50.0"
-    "@orval/core": "npm:8.50.0"
-    "@orval/fetch": "npm:8.50.0"
+    "@orval/axios": "npm:8.54.0"
+    "@orval/core": "npm:8.54.0"
+    "@orval/fetch": "npm:8.54.0"
   peerDependencies:
     "@pinia/colada": ^1.4.4
   peerDependenciesMeta:
     "@pinia/colada":
       optional: true
-  checksum: 10c0/ec1fea10153d40294712ac0af197c1d308e247700b51ec006ee03e814dd0009d3723532d6ab01f32b131f945f12c446d0faab82e3a21dbaa660b5a9a9d786b3f
+  checksum: 10c0/e9e5c4dcb5936c3cd61f8ab5acc21f30bd7415318c88e6d7b47caa8040026f86aae1204c8c825da377e277a98ff64a7333a4db7592fc4b865f15b45cb99760ea
   languageName: node
   linkType: hard
 
-"@orval/query@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/query@npm:8.50.0"
+"@orval/query@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/query@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-    "@orval/fetch": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
+    "@orval/fetch": "npm:8.54.0"
   peerDependencies:
     "@tanstack/angular-query": ">=5"
     "@tanstack/angular-query-experimental": ">=5"
@@ -1813,53 +1814,53 @@ __metadata:
       optional: true
     "@tanstack/vue-query":
       optional: true
-  checksum: 10c0/ecd0d92d0f626af5666ba78f2e24a630c12249118b09231a62b573bda744e927cfb2493c5d2053a07c804b322d54ee148d8a709d2e0de1c3bd5f33feae16fbb8
+  checksum: 10c0/f3fbeab1cc4b3dc08cd714f550f192f1aa8fc6975fb45cf84f5bc38929ff32ef02b380535ec18af54fd81b4dee7ee00e9a4b83ef27ace40d88f13492bd6f2f68
   languageName: node
   linkType: hard
 
-"@orval/solid-start@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/solid-start@npm:8.50.0"
+"@orval/solid-start@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/solid-start@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-  checksum: 10c0/3cfb0e6debf8bdc897ad68f51a23dd8cc1fbf7536640b0fdcc740c42cfe15bd611b12f9b0dadb12476b296975d3b453ffd3e415a814ec498bc13fb5e4fa97e8f
+    "@orval/core": "npm:8.54.0"
+  checksum: 10c0/87fed1c2429d8db89b76585dced4ffa237c5549b404d1ae452da4abea1d457d0b7484d853a3494c09bc9793e8a2325a1b29647048d4ea7f161c9663057b699ca
   languageName: node
   linkType: hard
 
-"@orval/swr@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/swr@npm:8.50.0"
+"@orval/swr@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/swr@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
-    "@orval/fetch": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
+    "@orval/fetch": "npm:8.54.0"
   peerDependencies:
     swr: ">=2"
   peerDependenciesMeta:
     swr:
       optional: true
-  checksum: 10c0/03fe9ded281eecef67fa4c234f8bd8986a9bf633bb7e5fa9dd43a9198f49abc2799f44d227659b15ed42b54cf08abab1824f79848b98eaaa7d9e9b48456d5665
+  checksum: 10c0/880e33709cf432643a67a2ea8cac0d6ceb306157c2cfd411a9f3e4ae00d12f1586a806be4e3b7fe85e6d4c37db87ee9666857e4a18e6131289acb9e4232bb66f
   languageName: node
   linkType: hard
 
-"@orval/valibot@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/valibot@npm:8.50.0"
+"@orval/valibot@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/valibot@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
   peerDependencies:
     valibot: ">=1"
   peerDependenciesMeta:
     valibot:
       optional: true
-  checksum: 10c0/a82a79dbe89bd16ed980b81bf0e7782b6134dc73752a24182b2a66556eda0ada0424126257e344a25ea265d866e4e800dda7892e6bd76801430864b99bc738a1
+  checksum: 10c0/c7d549c9e4155d568db2a55d9f965701efe3d0fa0a22a0166f8adde2e25da57dd99133a28dd49ba0b3cd7b343fbda205090350475c6b343c377c32fee919b459
   languageName: node
   linkType: hard
 
-"@orval/zod@npm:8.50.0":
-  version: 8.50.0
-  resolution: "@orval/zod@npm:8.50.0"
+"@orval/zod@npm:8.54.0":
+  version: 8.54.0
+  resolution: "@orval/zod@npm:8.54.0"
   dependencies:
-    "@orval/core": "npm:8.50.0"
+    "@orval/core": "npm:8.54.0"
     acorn: "npm:^8.15.0"
     eslint-scope: "npm:^9.1.2"
     globals: "npm:^17.0.0"
@@ -1869,7 +1870,7 @@ __metadata:
   peerDependenciesMeta:
     zod:
       optional: true
-  checksum: 10c0/65257b5051ea2c2afc20c55adae30c32783838c0ed59fe43aa8d0b3670b3aacf04b59593fd53c3ae81f95bae61defa0e9ed63fea8e8b57ac29a2b8a9f7d85443
+  checksum: 10c0/e0c77084ac9e812e215da0afea40a3dc51db74ae0d7ccfd5ab3976ae94c0d5b518c889b894a78a3b9bdfb085428316d1c17639ca78ab998490ecee506b5a917a
   languageName: node
   linkType: hard
 
@@ -2452,63 +2453,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scalar/helpers@npm:0.16.4":
-  version: 0.16.4
-  resolution: "@scalar/helpers@npm:0.16.4"
-  checksum: 10c0/5347ace1a7451b2145a37087419efa201c756427aa5b902b2b92647bf99c8ecf511a1ca36e269ef8a26573966e251e276b370395f728f7cff2b24dea93463843
+"@scalar/helpers@npm:0.21.5":
+  version: 0.21.5
+  resolution: "@scalar/helpers@npm:0.21.5"
+  checksum: 10c0/f67581d9b1caae26825f505ca5fbb71898e27c26633196cacf01f0edd1cada70b7c20c43d327ec8b66c6d916407e4f6e55e81e27feff6ce16d0cf72b0d7d2259
   languageName: node
   linkType: hard
 
-"@scalar/json-magic@npm:0.17.0":
-  version: 0.17.0
-  resolution: "@scalar/json-magic@npm:0.17.0"
+"@scalar/json-magic@npm:0.24.7, @scalar/json-magic@npm:^0.24.3":
+  version: 0.24.7
+  resolution: "@scalar/json-magic@npm:0.24.7"
   dependencies:
-    "@scalar/helpers": "npm:0.16.4"
+    "@scalar/helpers": "npm:0.21.5"
     pathe: "npm:^2.0.3"
-    undici: "npm:8.12.3"
+    undici: "npm:^8.14.1"
     yaml: "npm:^2.9.1"
-  checksum: 10c0/bd024809345474526b6ad803f37476a82e1c33aa942d2d98cbcdbf0a25b2c36b8c2b6941708dffa22d496da4ba625588fb101cd1caf05627495005349a11286e
+  checksum: 10c0/3dc231bbc2d22777817d4e2d4b33c5b91b4b51deaa9a2ce675ee39b0cd2b5d949d81255c79286f9cec703bac98901fbde48f6518c891fd64648e47b08ea73a5e
   languageName: node
   linkType: hard
 
-"@scalar/json-magic@npm:^0.16.1":
-  version: 0.16.1
-  resolution: "@scalar/json-magic@npm:0.16.1"
+"@scalar/json-schema-validator@npm:0.1.34":
+  version: 0.1.34
+  resolution: "@scalar/json-schema-validator@npm:0.1.34"
   dependencies:
-    "@scalar/helpers": "npm:0.16.4"
-    pathe: "npm:^2.0.3"
-    undici: "npm:7.30.1"
-    yaml: "npm:^2.9.0"
-  checksum: 10c0/0ebe6edc948829dd3a666045eb67f0d72a77dabd3192bac8cd666de98074dedc5cd8f7e9db939707663353bd9c8cb4b32a416b3af665d4812cb0a053c11069bc
-  languageName: node
-  linkType: hard
-
-"@scalar/json-schema-validator@npm:0.1.14":
-  version: 0.1.14
-  resolution: "@scalar/json-schema-validator@npm:0.1.14"
-  dependencies:
-    "@scalar/helpers": "npm:0.16.4"
-    "@scalar/types": "npm:0.25.0"
+    "@scalar/helpers": "npm:0.21.5"
+    "@scalar/types": "npm:0.37.0"
     ajv: "npm:^8.20.0"
     ajv-draft-04: "npm:^1.0.0"
     ajv-formats: "npm:^3.0.1"
     yaml: "npm:^2.9.1"
-  checksum: 10c0/47e7fb371c0ac0b7e9c50cb2ce3175fc7fffd8ce9af8b44b3e40514fa284a6b166824b5e03e6c8f523905ce82e646ad6a4fe51de7a91cb42e2436e26bc414d19
+  checksum: 10c0/ebb9f0f0701fae518638b80365f07eb0de8de4135021fae03b0e57b2a8604be201a2c16dbfe49d93cb995b5c1b82f5ffc6a4e9bc640f610c4475036f09e7edcc
   languageName: node
   linkType: hard
 
-"@scalar/openapi-parser@npm:^0.29.15":
-  version: 0.29.16
-  resolution: "@scalar/openapi-parser@npm:0.29.16"
+"@scalar/openapi-parser@npm:^0.29.34":
+  version: 0.29.38
+  resolution: "@scalar/openapi-parser@npm:0.29.38"
   dependencies:
-    "@scalar/helpers": "npm:0.16.4"
-    "@scalar/json-magic": "npm:0.17.0"
-    "@scalar/openapi-types": "npm:0.9.8"
-    "@scalar/openapi-upgrader": "npm:0.4.6"
-    "@scalar/openapi-validator": "npm:0.1.14"
-    "@scalar/types": "npm:0.25.0"
+    "@scalar/helpers": "npm:0.21.5"
+    "@scalar/json-magic": "npm:0.24.7"
+    "@scalar/openapi-types": "npm:0.9.10"
+    "@scalar/openapi-upgrader": "npm:0.5.10"
+    "@scalar/openapi-validator": "npm:0.1.35"
+    "@scalar/types": "npm:0.37.0"
     yaml: "npm:^2.9.1"
-  checksum: 10c0/062e51287cd790b1f211d8e119549d1a2409fcaf8de2120e815f2c9e4de995f15f8979df4675e53a7156d62b3e97de167319d09ab89a0ecc311cc5a3e98839eb
+  checksum: 10c0/f7a92765bb1ec11504285386b6fd978544c89c3095cdcc4a3fd1ae2e810ca6eb76aa1a60b3cd68f8f94dbadda3b7ca65ce29ae8f31541eeaa5bb83f556041da4
+  languageName: node
+  linkType: hard
+
+"@scalar/openapi-types@npm:0.9.10":
+  version: 0.9.10
+  resolution: "@scalar/openapi-types@npm:0.9.10"
+  checksum: 10c0/a913f2f4801543e989d2d6cbafc05011b82c8a0a6f0c32a26ae9980191f2a17214d5bd1f36fdd3778e14ff9a2a014ab91bed06726248be2a3b6f01916d0ee705
   languageName: node
   linkType: hard
 
@@ -2519,37 +2515,37 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scalar/openapi-upgrader@npm:0.4.6":
-  version: 0.4.6
-  resolution: "@scalar/openapi-upgrader@npm:0.4.6"
+"@scalar/openapi-upgrader@npm:0.5.10":
+  version: 0.5.10
+  resolution: "@scalar/openapi-upgrader@npm:0.5.10"
   dependencies:
-    "@scalar/helpers": "npm:0.16.4"
-    "@scalar/openapi-types": "npm:0.9.8"
-  checksum: 10c0/9926fb3d53c91d0a8911bf2ebdab971d752f2baf2f7cf910a9df26f7448de6d90b444db157c285d2545566a40b67727a6c1f53560aa5bfaaf0d5f8b576c1a094
+    "@scalar/helpers": "npm:0.21.5"
+    "@scalar/openapi-types": "npm:0.9.10"
+  checksum: 10c0/708d9c3cd4071f9c6fc96247dfa356d10986d9d7719cb91b9acf92827770589af93ef59d47cca5912c9f2c0c6062272f20446358c867e03465758b58cc3af0a5
   languageName: node
   linkType: hard
 
-"@scalar/openapi-validator@npm:0.1.14":
-  version: 0.1.14
-  resolution: "@scalar/openapi-validator@npm:0.1.14"
+"@scalar/openapi-validator@npm:0.1.35":
+  version: 0.1.35
+  resolution: "@scalar/openapi-validator@npm:0.1.35"
   dependencies:
-    "@scalar/helpers": "npm:0.16.4"
-    "@scalar/json-schema-validator": "npm:0.1.14"
-    "@scalar/types": "npm:0.25.0"
+    "@scalar/helpers": "npm:0.21.5"
+    "@scalar/json-schema-validator": "npm:0.1.34"
+    "@scalar/types": "npm:0.37.0"
     yaml: "npm:^2.9.1"
-  checksum: 10c0/84c515f0d821166ecf1729d94796cf068da9aec448be3be5d4cc768a77df98518e0086aa5e533ea2c13f4f80807a26f71f0dfd0b443d38e096752c9f6f9c98a8
+  checksum: 10c0/3efb2cfdc32e6fcfb4f3502706a548efd59370fe05d51755b3f366ba7eb1ffdb289b0607c9b7c362515bac1e08adaeee0c5efbbf7bab8a5af792f9bb90871228
   languageName: node
   linkType: hard
 
-"@scalar/types@npm:0.25.0":
-  version: 0.25.0
-  resolution: "@scalar/types@npm:0.25.0"
+"@scalar/types@npm:0.37.0":
+  version: 0.37.0
+  resolution: "@scalar/types@npm:0.37.0"
   dependencies:
-    "@scalar/helpers": "npm:0.16.4"
-    nanoid: "npm:^5.1.16"
+    "@scalar/helpers": "npm:0.21.5"
+    nanoid: "npm:^6.0.2"
     type-fest: "npm:^5.10.0"
     zod: "npm:^4.6.7"
-  checksum: 10c0/1fd0fee2315fb54b827f8e4ebbbf59a193cb4c4e340ab9a3fa604e0f5cae0066654fc3f4b0d77edbab7f17c27ab56f05e19d1d513051d066517994ff9d79ae3c
+  checksum: 10c0/412c23a98c101a5431b807bc9c4ccc68d17d6bd058c2d355c6edd7efca51b157ee50103be7f5c4a83b97a32b2f33b2ffa5f7d1e2d0a23662bfe136be2fa1d6f0
   languageName: node
   linkType: hard
 
@@ -6886,7 +6882,7 @@ __metadata:
     lefthook: "npm:2.2.4"
     lucide-react: "npm:^1.64.0"
     msw: "npm:3.0.12"
-    orval: "npm:8.50.0"
+    orval: "npm:8.54.0"
     prettier: "npm:3.10.3"
     prettier-plugin-tailwindcss: "npm:0.8.1"
     react: "npm:^19.3.1"
@@ -9044,16 +9040,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:^5.1.16":
-  version: 5.1.16
-  resolution: "nanoid@npm:5.1.16"
-  bin:
-    nanoid: bin/nanoid.js
-  checksum: 10c0/04b4f96237f5639716da0e98f453361b313bebaf458bb67dea2d384724fc8b3340a28f032a4373052150bcf3b801d122e291d81ae4fc522969f55c134f4401a3
-  languageName: node
-  linkType: hard
-
-"nanoid@npm:^6.0.1":
+"nanoid@npm:^6.0.1, nanoid@npm:^6.0.2":
   version: 6.0.2
   resolution: "nanoid@npm:6.0.2"
   bin:
@@ -9411,27 +9398,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"orval@npm:8.50.0":
-  version: 8.50.0
-  resolution: "orval@npm:8.50.0"
+"orval@npm:8.54.0":
+  version: 8.54.0
+  resolution: "orval@npm:8.54.0"
   dependencies:
     "@commander-js/extra-typings": "npm:^15.0.0"
-    "@orval/angular": "npm:8.50.0"
-    "@orval/axios": "npm:8.50.0"
-    "@orval/core": "npm:8.50.0"
-    "@orval/effect": "npm:8.50.0"
-    "@orval/fetch": "npm:8.50.0"
-    "@orval/hono": "npm:8.50.0"
-    "@orval/mcp": "npm:8.50.0"
-    "@orval/mock": "npm:8.50.0"
-    "@orval/pinia-colada": "npm:8.50.0"
-    "@orval/query": "npm:8.50.0"
-    "@orval/solid-start": "npm:8.50.0"
-    "@orval/swr": "npm:8.50.0"
-    "@orval/valibot": "npm:8.50.0"
-    "@orval/zod": "npm:8.50.0"
-    "@scalar/json-magic": "npm:^0.16.1"
-    "@scalar/openapi-parser": "npm:^0.29.15"
+    "@orval/angular": "npm:8.54.0"
+    "@orval/axios": "npm:8.54.0"
+    "@orval/core": "npm:8.54.0"
+    "@orval/effect": "npm:8.54.0"
+    "@orval/fetch": "npm:8.54.0"
+    "@orval/hono": "npm:8.54.0"
+    "@orval/mcp": "npm:8.54.0"
+    "@orval/mock": "npm:8.54.0"
+    "@orval/pinia-colada": "npm:8.54.0"
+    "@orval/query": "npm:8.54.0"
+    "@orval/solid-start": "npm:8.54.0"
+    "@orval/swr": "npm:8.54.0"
+    "@orval/valibot": "npm:8.54.0"
+    "@orval/zod": "npm:8.54.0"
+    "@scalar/json-magic": "npm:^0.24.3"
+    "@scalar/openapi-parser": "npm:^0.29.34"
     "@scalar/openapi-types": "npm:0.9.8"
     chokidar: "npm:^5.0.0"
     commander: "npm:^15.0.0"
@@ -9442,10 +9429,16 @@ __metadata:
     json5: "npm:2.2.3"
     string-argv: "npm:^0.3.2"
   peerDependencies:
+    "@nuxt/kit": ">=3.0.0"
+    "@nuxt/schema": ">=3.0.0"
     prettier: ">=3.0.0"
     typedoc: ^0.28.19
     typedoc-plugin-markdown: ^4.10.0
   peerDependenciesMeta:
+    "@nuxt/kit":
+      optional: true
+    "@nuxt/schema":
+      optional: true
     prettier:
       optional: true
     typedoc:
@@ -9454,7 +9447,7 @@ __metadata:
       optional: true
   bin:
     orval: dist/bin/orval.mjs
-  checksum: 10c0/5c07161dcf314b620075f1b767169b20a04b5c6f96928918f924033919e0cac62b0a8bb6689e571fa48acefe848bf6da3c9c593156e4083e049bd9207b1aa91e
+  checksum: 10c0/86247c7c7eb45ea5e0b3b4848f6fa24e0692d22d46094b16bf2def4bffb03758c5a064c21c72531f89e8ecde6ef4c11d4480eb1483135df8813cae4124ad4bc0
   languageName: node
   linkType: hard
 
@@ -11822,17 +11815,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:7.30.1, undici@npm:^7.11.0, undici@npm:^7.30.1":
+"undici@npm:^7.11.0, undici@npm:^7.30.1":
   version: 7.30.1
   resolution: "undici@npm:7.30.1"
   checksum: 10c0/c838089b010e8e28a9a5358d4bf4621e0c8d7bb70058b23e819667349c4c0b6791a7c8bc9bbe94ff0923db132faae0d9d9592b9743eda4f2b49466fa57482213
-  languageName: node
-  linkType: hard
-
-"undici@npm:8.12.3, undici@npm:^8.4.1":
-  version: 8.12.3
-  resolution: "undici@npm:8.12.3"
-  checksum: 10c0/714919e62b4160eea195fb35c7f5c4907235741e47bfde8a014ac58f6d24df13434e23400d7f48e2c455fd2b259d27f07fce514f04a5b4e99936ba62cbc4bb71
   languageName: node
   linkType: hard
 
@@ -11840,6 +11826,20 @@ __metadata:
   version: 8.12.4
   resolution: "undici@npm:8.12.4"
   checksum: 10c0/2a83590ce3347ca4e8fb83917bd7ad1d0bcb72ecb6d1a5066f01a89b4941becac569412aa27d7318119ea1a20d217018cce535f8eeed3c1b307d87426f96cfe3
+  languageName: node
+  linkType: hard
+
+"undici@npm:^8.14.1":
+  version: 8.14.1
+  resolution: "undici@npm:8.14.1"
+  checksum: 10c0/ce604ad22d8387b49a97d4e264f7ced1ec8468129baed6da7a9787ee5c90738726d6f14cfc70b983e23c4911df9c6b2f5b4a321ee85520598c0f755e01692d76
+  languageName: node
+  linkType: hard
+
+"undici@npm:^8.4.1":
+  version: 8.12.3
+  resolution: "undici@npm:8.12.3"
+  checksum: 10c0/714919e62b4160eea195fb35c7f5c4907235741e47bfde8a014ac58f6d24df13434e23400d7f48e2c455fd2b259d27f07fce514f04a5b4e99936ba62cbc4bb71
   languageName: node
   linkType: hard
 
@@ -12481,7 +12481,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml@npm:^2.9.0, yaml@npm:^2.9.1":
+"yaml@npm:^2.9.1":
   version: 2.9.1
   resolution: "yaml@npm:2.9.1"
   bin:
