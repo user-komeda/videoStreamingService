@@ -1,13 +1,13 @@
 
 # ======== 1. Turborepo Prune ステージ ========
-FROM ghcr.io/user-komeda/docker_node:sha-79897d5@sha256:e61f8ea86e1ca9c598bcec2163cdf0adeb0418b26deb08b637ef4d42bafe79a0 AS pruner
+FROM ghcr.io/user-komeda/docker_node_private:main@sha256:2c5740b2ecaf364fd56e302f77a54469bed81ed2f08bfd4dd59d7f925f401e0d as pruner
 WORKDIR /app
 ENV NODE_USE_ENV_PROXY=1
 COPY . .
 RUN corepack enable && yarn dlx turbo prune --scope=backend --docker
 
 # ======== 2. infisicalLauncher 取得ステージ ========
-FROM ghcr.io/user-komeda/docker_node:sha-79897d5@sha256:e61f8ea86e1ca9c598bcec2163cdf0adeb0418b26deb08b637ef4d42bafe79a0 AS launcher-builder
+FROM ghcr.io/user-komeda/docker_node_private:main@sha256:2c5740b2ecaf364fd56e302f77a54469bed81ed2f08bfd4dd59d7f925f401e0d AS launcher-builder
 WORKDIR /app
 ENV NODE_USE_ENV_PROXY=1
 RUN microdnf install -y git openssh-clients && \
@@ -31,7 +31,7 @@ COPY /apps/backend/ .
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o server .
 
 # ======== 4. 実行ステージ ========
-FROM ghcr.io/user-komeda/docker_node:sha-79897d5@sha256:e61f8ea86e1ca9c598bcec2163cdf0adeb0418b26deb08b637ef4d42bafe79a0 AS runner
+FROM ghcr.io/user-komeda/docker_node_private:main@sha256:2c5740b2ecaf364fd56e302f77a54469bed81ed2f08bfd4dd59d7f925f401e0d AS runner
 WORKDIR /app
 ENV NODE_USE_ENV_PROXY=1
 
