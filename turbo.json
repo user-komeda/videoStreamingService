@@ -1,31 +1,15 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "globalPassThroughEnv": [
-    "OS",
-    "LOCAL_INFISICAL_CLIENT_ID",
-    "LOCAL_INFISICAL_CLIENT_SECRET",
-    "LOCAL_INFISICAL_PROJECT_ID"
+    "OS", "LOCAL_INFISICAL_CLIENT_ID", "LOCAL_INFISICAL_CLIENT_SECRET",
+    "LOCAL_INFISICAL_PROJECT_ID", "TMPDIR", "TMP", "TEMP", "GOPATH", "GOCACHE", "GOMODCACHE",
+    "TURBO_CACHE_DIR", "GOMAXPROCS", "COREPACK_HOME"
   ],
   "globalEnv": [
-    "VITE_API_BASE_URL",
-    "API_BASE_URL",
-    "VITE_TUS_ENDPOINT",
-    "SESSION_PASSWORD",
-    "JWT_SECRET",
-    "BFF_JWT_SECRET",
-    "USER_JWT_SECRET",
-    "JWT_ISSUER",
-    "JWT_AUDIENCE",
-    "REDIS_URL",
-    "DEV",
-    "CI",
-    "HTTP_PROXY",
-    "HTTPS_PROXY",
-    "http_proxy",
-    "https_proxy",
-    "NO_PROXY",
-    "no_proxy",
-    "NODE_USE_ENV_PROXY"
+    "VITE_API_BASE_URL", "API_BASE_URL", "VITE_TUS_ENDPOINT", "SESSION_PASSWORD", "JWT_SECRET",
+    "BFF_JWT_SECRET", "USER_JWT_SECRET", "JWT_ISSUER", "JWT_AUDIENCE", "REDIS_URL", "DEV", "CI",
+    "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "NO_PROXY", "no_proxy",
+    "NODE_USE_ENV_PROXY", "NODE_ENV", "VITEST"
   ],
   "tasks": {
     "dev": {
@@ -36,11 +20,8 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".react-router/**", "build/**"],
-      "cache": true
-    },
-    "check": {
-      "env": [],
-      "cache": true
+      "cache": true,
+      "env": ["ANALYZE"]
     },
     "test": {
       "outputs": ["coverage/**", "coverage.out"]
@@ -49,6 +30,124 @@
     "codegen": {
       "dependsOn": ["^swagger"],
       "outputs": ["src/api/generated/**"]
+    },
+    "backend#prepare-lint": {
+      "cache": false,
+      "dependsOn": [],
+      "outputs": [],
+      "inputs": ["makefile"]
+    },
+    "backend#format:check": {
+      "cache": true,
+      "dependsOn": ["prepare-lint"],
+      "outputs": [],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out", "!.ci-backend*"],
+      "env": ["GOFLAGS", "GOOS", "GOARCH", "GOAMD64", "CGO_ENABLED", "GOTOOLCHAIN"]
+    },
+    "backend#lint": {
+      "cache": true,
+      "dependsOn": ["test"],
+      "outputs": [],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out", "!.ci-backend*"],
+      "env": ["GOFLAGS", "GOOS", "GOARCH", "GOAMD64", "CGO_ENABLED", "GOTOOLCHAIN"]
+    },
+    "backend#test": {
+      "cache": true,
+      "dependsOn": ["format:check"],
+      "outputs": ["coverage.out", "coverage/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out", "!.ci-backend*",
+        "$TURBO_ROOT$/docker-compose.yml"
+      ],
+      "env": [
+        "GOFLAGS", "GOOS", "GOARCH", "GOAMD64", "CGO_ENABLED", "GOTOOLCHAIN"
+      ]
+    },
+    "frontend#typecheck": {
+      "cache": true,
+      "dependsOn": [],
+      "outputs": [".react-router/types/**", "**/*.tsbuildinfo"],
+      "inputs": [
+        "$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out",
+        "!.react-router/**", "!**/*.tsbuildinfo", "!test-results/**", "!playwright-report/**",
+        "!.lighthouseci/**", "!build/**"
+      ]
+    },
+    "frontend#lint": {
+      "cache": true,
+      "dependsOn": ["typecheck"],
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out",
+        "!.react-router/**", "!**/*.tsbuildinfo", "!test-results/**", "!playwright-report/**",
+        "!.lighthouseci/**", "!build/**"
+      ]
+    },
+    "frontend#test": {
+      "cache": true,
+      "dependsOn": [],
+      "outputs": ["coverage/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out",
+        "!.react-router/**", "!**/*.tsbuildinfo", "!test-results/**", "!playwright-report/**",
+        "!.lighthouseci/**", "!build/**"
+      ]
+    },
+    "frontend#test:e2e": {
+      "cache": true,
+      "dependsOn": [],
+      "outputs": ["test-results/**", "playwright-report/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out",
+        "!.react-router/**", "!**/*.tsbuildinfo", "!test-results/**", "!playwright-report/**",
+        "!.lighthouseci/**", "!build/**", "$TURBO_ROOT$/apps/backend/**",
+        "!$TURBO_ROOT$/apps/backend/node_modules/**", "!$TURBO_ROOT$/apps/backend/.turbo/**",
+        "!$TURBO_ROOT$/apps/backend/coverage/**", "!$TURBO_ROOT$/apps/backend/coverage.out", "!$TURBO_ROOT$/apps/backend/.ci-backend*",
+        "$TURBO_ROOT$/docker-compose.yml", "!$TURBO_ROOT$/apps/backend/**/*_test.go",
+        "!$TURBO_ROOT$/apps/backend/README.md", "!src/**/*.test.ts", "!src/**/*.test.tsx",
+        "!src/**/*.spec.ts", "!src/**/*.spec.tsx", "!lighthouserc.json"
+      ],
+      "env": [
+        "GOFLAGS", "GOOS", "GOARCH", "GOAMD64", "CGO_ENABLED", "GOTOOLCHAIN", "BACKEND_COMMAND",
+        "CI_LOCAL_RUNNER"
+      ]
+    },
+    "frontend#lighthouse": {
+      "cache": true,
+      "dependsOn": [],
+      "outputs": [".lighthouseci/**", "build/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$", "!README.md", "!.turbo/**", "!coverage/**", "!coverage.out",
+        "!.react-router/**", "!**/*.tsbuildinfo", "!test-results/**", "!playwright-report/**",
+        "!.lighthouseci/**", "!build/**", "$TURBO_ROOT$/apps/backend/**",
+        "!$TURBO_ROOT$/apps/backend/node_modules/**", "!$TURBO_ROOT$/apps/backend/.turbo/**",
+        "!$TURBO_ROOT$/apps/backend/coverage/**", "!$TURBO_ROOT$/apps/backend/coverage.out", "!$TURBO_ROOT$/apps/backend/.ci-backend*",
+        "$TURBO_ROOT$/docker-compose.yml", "!$TURBO_ROOT$/apps/backend/**/*_test.go",
+        "!$TURBO_ROOT$/apps/backend/README.md", "!src/**/*.test.ts", "!src/**/*.test.tsx",
+        "!src/**/*.spec.ts", "!src/**/*.spec.tsx", "!playwright.config.*", "!e2e/**",
+        "!playwright/**", "!vitest.config.*", "!eslint.config.*", "!.eslintrc*", "!.eslintignore",
+        "!prettier.config.*", "!.prettierrc*", "!.prettierignore"
+      ],
+      "env": [
+        "GOFLAGS", "GOOS", "GOARCH", "GOAMD64", "CGO_ENABLED", "GOTOOLCHAIN",
+        "ANALYZE"
+      ]
+    },
+    "//#compose:healthcheck": {
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "package.json", "yarn.lock", "Makefile", ".dockerignore", ".yarnrc.yml",
+        ".yarn/releases/**", ".yarn/patches/**", ".yarn/plugins/**", "docker-compose.yml",
+        "apps/backend/**", "apps/frontend/**", "!**/README.md", "!**/node_modules/**",
+        "!**/.turbo/**", "!**/coverage/**", "!**/coverage.out", "!**/.react-router/**",
+        "!**/test-results/**", "!**/playwright-report/**", "!**/.lighthouseci/**", "!**/build/**",
+        "!**/*.tsbuildinfo", "!apps/backend/server", "!apps/backend/.ci-backend*"
+      ],
+      "passThroughEnv": [
+        "DOCKER_HOST", "DOCKER_CONFIG", "DOCKER_CONTEXT", "XDG_RUNTIME_DIR",
+        "COMPOSE_PROJECT_NAME", "SSH_AUTH_SOCK", "BUILDX_CONFIG"
+      ]
     }
   }
 }

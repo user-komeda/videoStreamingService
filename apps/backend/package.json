@@ -3,15 +3,15 @@
   "scripts": {
     "dev": "make dev",
     "swagger": "make swagger",
-    "check": "make clean-lint && make prepare-lint && concurrently 'make fmt' 'make lint' 'make test'",
+    "check": "turbo run format:check lint test --filter=backend --concurrency=4",
     "migrate": "make clean-migrate && make migrate-diff && make migrate-apply",
     "migrate:diff": "make migrate-diff",
     "migrate:apply": "make migrate-apply",
     "migrate:hash": "make migrate-hash",
-    "test": "make test"
+    "test": "make test",
+    "prepare-lint": "make prepare-lint",
+    "format:check": "make fmt-check",
+    "lint": "make lint"
   },
-  "packageManager": "yarn@4.18.1",
-  "devDependencies": {
-    "concurrently": "10.0.7"
-  }
+  "packageManager": "yarn@4.19.0"
 }

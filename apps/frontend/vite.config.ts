@@ -9,12 +9,14 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     !process.env.VITEST && reactRouter(),
-    visualizer({
-      filename: 'dist/stats.html',
-      open: false,
-      gzipSize: true,
-      brotliSize: true,
-    }),
+    !process.env.VITEST &&
+      process.env.ANALYZE === 'true' &&
+      visualizer({
+        filename: 'dist/stats.html',
+        open: false,
+        gzipSize: true,
+        brotliSize: true,
+      }),
   ],
   resolve: {
     tsconfigPaths: true,
@@ -23,10 +25,50 @@ export default defineConfig({
       src: path.resolve(import.meta.dirname, './src'),
     },
   },
+  server: {
+    watch: {
+      ignored: [
+        '**/coverage/**',
+        '**/test-results/**',
+        '**/playwright-report/**',
+        '**/.lighthouseci/**',
+        '**/dist/**',
+        '**/build/**',
+      ],
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,
-    include: ['src/**/*.test.{ts,tsx}'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'vm-tests',
+          pool: 'vmThreads',
+          isolate: true,
+          include: ['src/**/*.test.{ts,tsx}'],
+          exclude: [
+            'src/api/client.test.ts',
+            'src/server/redis.test.ts',
+            'src/components/common/RootErrorBoundary.test.tsx',
+          ],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'compat-tests',
+          pool: 'forks',
+          isolate: true,
+          include: [
+            'src/api/client.test.ts',
+            'src/server/redis.test.ts',
+            'src/components/common/RootErrorBoundary.test.tsx',
+          ],
+        },
+      },
+    ],
     coverage: {
       provider: 'v8',
       include: ['src/**'],

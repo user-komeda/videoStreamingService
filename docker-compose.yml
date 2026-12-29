@@ -1,5 +1,6 @@
 services:
   frontend:
+    image: ${COMPOSE_PROJECT_NAME:-videostreamingservice}-frontend
     container_name: video-streaming-service-frontend
     profiles:
       - frontend
@@ -8,6 +9,8 @@ services:
       dockerfile: ./apps/frontend/Dockerfile
       ssh:
         - default
+      args:
+        GIT_SSH_COMMAND: ${DOCKER_GIT_SSH_COMMAND:-ssh}
       secrets:
         - infisical_client_id
         - infisical_client_secret
@@ -43,6 +46,7 @@ services:
       start_period: 20s
 
   backend:
+    image: ${COMPOSE_PROJECT_NAME:-videostreamingservice}-backend
     container_name: video-streaming-service-backend
     profiles:
       - backend
@@ -51,6 +55,8 @@ services:
       dockerfile: ./apps/backend/Dockerfile
       ssh:
         - default
+      args:
+        GIT_SSH_COMMAND: ${DOCKER_GIT_SSH_COMMAND:-ssh}
     environment:
       LOCAL_INFISICAL_CLIENT_ID: ${LOCAL_INFISICAL_CLIENT_ID}
       LOCAL_INFISICAL_CLIENT_SECRET: ${LOCAL_INFISICAL_CLIENT_SECRET}
@@ -89,7 +95,7 @@ services:
 
   db:
     container_name: db-video-streaming-service
-    image: postgres:19@sha256:bb6e70add742cd868fb62cb3b2f67d1dd2bdd2b65a521e778420748753687c60
+    image: postgres:19@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
     restart: always
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -128,16 +134,17 @@ services:
   minio:
     container_name: minio-video-streaming-service
     image: quay.io/minio/aistor/minio:latest@sha256:107cf2014a9583c74c11e3cdbd6903d89c2244355886b89ce532f4ecae9c23f3
-    command: server /data --console-address ":9001" --license /minio.license
+    command: server /data --console-address ":9001" --license /run/secrets/minio_license
     ports:
-      - "9000:9000"
+      - "127.0.0.1:9000:9000"
       - "9001:9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
       MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
     volumes:
-      - ${MINIO_DATA_PATH}:/data
-      - ${MINIO_LICENSE_PATH}:/minio.license:ro
+      - minio_data:/data
+    secrets:
+      - minio_license
     healthcheck:
       test: ["CMD-SHELL", "mc ready local || exit 1"]
       interval: 10s
@@ -164,7 +171,7 @@ services:
 
   redis:
     container_name: redis-video-streaming-service
-    image: redis:8-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: always
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
     ports:
@@ -179,6 +186,8 @@ services:
       start_period: 5s
 
 secrets:
+  minio_license:
+    environment: MINIO_LICENSE_CONTENT
   infisical_client_id:
     environment: LOCAL_INFISICAL_CLIENT_ID
   infisical_client_secret:
@@ -190,10 +199,5 @@ volumes:
   postgres_data:
 
   minio_data:
-    driver: local
-    driver_opts:
-      type: cifs
-      device: "//192.168.11.83/minio$"
-      o: "username=${NAS_USERNAME},password=${NAS_PASSWORD},vers=3.0,file_mode=0660,dir_mode=0770"
 
   redis_data:

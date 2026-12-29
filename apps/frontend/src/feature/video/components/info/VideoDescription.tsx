@@ -1,4 +1,5 @@
-import React, { type Dispatch } from 'react'
+import type React from 'react';
+import { type Dispatch } from 'react'
 
 import type { VideoResponse } from '~/api/generated/models'
 

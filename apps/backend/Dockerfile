@@ -1,37 +1,48 @@
+# ======== 1. infisicalLauncher 取得ステージ ========
+FROM ghcr.io/user-komeda/docker_node_private:main@sha256:2c5740b2ecaf364fd56e302f77a54469bed81ed2f08bfd4dd59d7f925f401e0d AS launcher-builder
 
-# ======== 1. Turborepo Prune ステージ ========
-FROM ghcr.io/user-komeda/docker_node:sha-79897d5@sha256:e61f8ea86e1ca9c598bcec2163cdf0adeb0418b26deb08b637ef4d42bafe79a0 AS pruner
 WORKDIR /app
 ENV NODE_USE_ENV_PROXY=1
-COPY . .
-RUN corepack enable && yarn dlx turbo prune --scope=backend --docker
 
-# ======== 2. infisicalLauncher 取得ステージ ========
-FROM ghcr.io/user-komeda/docker_node:sha-79897d5@sha256:e61f8ea86e1ca9c598bcec2163cdf0adeb0418b26deb08b637ef4d42bafe79a0 AS launcher-builder
-WORKDIR /app
-ENV NODE_USE_ENV_PROXY=1
-RUN microdnf install -y git openssh-clients && \
+RUN microdnf install -y git openssh-clients nmap-ncat && \
     microdnf clean all && \
     mkdir -p -m 0700 ~/.ssh && \
-    ssh-keyscan -H github.com >> ~/.ssh/known_hosts
-RUN corepack enable
+    echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
 
-COPY --from=pruner /app/out/json/ .
+ARG GIT_SSH_COMMAND=ssh
+
+COPY .ci-backend-pruned/json/ .
 COPY .yarn ./.yarn
 
-RUN --mount=type=ssh yarn install --immutable
+RUN --mount=type=ssh,required=true \
+    --mount=type=cache,id=videoStreamingService-yarn-backend,target=/ci-yarn-cache,sharing=locked \
+    YARN_ENABLE_GLOBAL_CACHE=false YARN_ENABLE_MIRROR=false \
+    YARN_CACHE_FOLDER=/ci-yarn-cache yarn install --immutable
 
-# ======== 3. Go ビルドステージ ========
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS go-builder
+
+# ======== 2. Go ビルドステージ ========
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go-builder
+
 WORKDIR /app
-RUN apk add --no-cache git
-COPY /apps/backend/go.mod /apps/backend/go.sum ./
-RUN go mod download
-COPY /apps/backend/ .
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o server .
 
-# ======== 4. 実行ステージ ========
-FROM ghcr.io/user-komeda/docker_node:sha-79897d5@sha256:e61f8ea86e1ca9c598bcec2163cdf0adeb0418b26deb08b637ef4d42bafe79a0 AS runner
+RUN apk add --no-cache git
+
+COPY /apps/backend/go.mod /apps/backend/go.sum ./
+
+RUN --mount=type=cache,id=videoStreamingService-go-mod,target=/go/pkg/mod,sharing=locked \
+    GOMODCACHE=/go/pkg/mod go mod download
+
+COPY /apps/backend/ .
+
+RUN --mount=type=cache,id=videoStreamingService-go-mod,target=/go/pkg/mod,sharing=locked \
+    --mount=type=cache,id=videoStreamingService-go-build-amd64,target=/root/.cache/go-build,sharing=locked \
+    GOMODCACHE=/go/pkg/mod GOCACHE=/root/.cache/go-build \
+    GOMAXPROCS=4 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p=4 -ldflags="-s -w" -o server .
+
+
+# ======== 3. 実行ステージ ========
+FROM ghcr.io/user-komeda/docker_node_private:main@sha256:2c5740b2ecaf364fd56e302f77a54469bed81ed2f08bfd4dd59d7f925f401e0d AS runner
+
 WORKDIR /app
 ENV NODE_USE_ENV_PROXY=1
 

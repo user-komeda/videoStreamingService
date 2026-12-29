@@ -5,13 +5,13 @@
   ],
   "devDependencies": {
     "infisicalLauncher": "git+ssh://git@github.com:user-komeda/infisicalLauncher.git",
-    "lefthook": "2.2.2",
-    "turbo": "2.11.10"
+    "lefthook": "2.3.3",
+    "turbo": "2.11.17"
   },
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "check": "turbo run check",
+    "check": "turbo run backend#test format:check lint typecheck frontend#test test:e2e --concurrency=4 && turbo run lighthouse",
     "secret-check": "make secret-check",
     "secret-check:staged": "make secret-check-staged",
     "prepare": "turbo run prepare",
@@ -24,12 +24,13 @@
     "compose:healthcheck": "make compose-healthcheck",
     "compose:down": "make compose-down",
     "compose:downV": "make compose-down-v",
-    "ci-run": "make ci-run"
+    "ci-run": "make ci-run",
+    "prune:backend": "turbo prune backend --docker --out-dir=.ci-backend-pruned"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
     "chrome-launcher@npm:^0.13.4": "patch:chrome-launcher@npm%3A1.2.1#~/.yarn/patches/chrome-launcher-npm-1.2.1-4db2d4d499.patch",
     "chrome-launcher@npm:^1.2.0": "patch:chrome-launcher@npm%3A1.2.1#~/.yarn/patches/chrome-launcher-npm-1.2.1-4db2d4d499.patch"

@@ -17,7 +17,7 @@ type Matches = [{
   module: typeof import("../../../layout/upload/layout.js");
 }, {
   id: "routes/upload/route";
-  module: typeof import("../route.js");
+  loaderData: Info["loaderData"];
 }];
 
 type Annotations = GetAnnotations<Info & { module: Module, matches: Matches }>;

@@ -14,13 +14,13 @@ type Matches = [{
   module: typeof import("../../../root.js");
 }, {
   id: "home";
-  module: typeof import("../route.js");
+  loaderData: Info["loaderData"];
 }] | [{
   id: "root";
   module: typeof import("../../../root.js");
 }, {
   id: "videos";
-  module: typeof import("../route.js");
+  loaderData: Info["loaderData"];
 }];
 
 type Annotations = GetAnnotations<Info & { module: Module, matches: Matches }>;
