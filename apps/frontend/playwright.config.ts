@@ -36,7 +36,7 @@ export default defineConfig({
   /* Run your local dev server before starting the tests */
   webServer: [
     {
-      command: process.env.CI_LOCAL_RUNNER === '1' ? 'yarn dev:ci' : 'yarn dev',
+      command: 'yarn dev',
       url: 'http://localhost:8080/health',
       name: 'Backend',
       cwd: backendDir,
