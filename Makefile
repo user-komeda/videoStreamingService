@@ -96,7 +96,7 @@ compose-build: prepare-compose
 	$(RM) ".ci-backend-pruned"
 	yarn prune:backend
 	@$(INFISICAL_LAUNCHER) --path=/ci/ghcr -- node -e "const {GHCR_USERNAME:u,GHCR_TOKEN:t,...env}=process.env;if(!u||!t)process.exit(2);process.exit(require('node:child_process').spawnSync('docker',['login','ghcr.io','--username',u,'--password-stdin'],{input:t,stdio:['pipe','inherit','inherit'],env}).status??1)"
-	$(INFISICAL_LAUNCHER) --path=/videoStreaming/container/local -- docker buildx bake -f docker-compose.yml frontend backend --progress plain --set "*.output=type=image,push=false,store=true,compression=uncompressed,force-compression=false"
+	$(INFISICAL_LAUNCHER) --path=/videoStreaming/container/local -- docker buildx bake --allow=ssh -f docker-compose.yml frontend backend --progress plain --set "*.output=type=image,push=false,store=true,compression=uncompressed,force-compression=false"
 
 compose-healthcheck: prepare-compose
 	$(INFISICAL_COMPOSE) --profile frontend --profile backend up -d --wait --no-build
