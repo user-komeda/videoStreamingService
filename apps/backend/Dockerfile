@@ -21,11 +21,9 @@ RUN --mount=type=ssh,required=true \
 
 
 # ======== 2. Go ビルドステージ ========
-FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go-builder
+FROM ghcr.io/user-komeda/docker_go:sha-3d71efc@sha256:6b658c68ea1aa63dbb60a62eba62e9a9e356f3a14b1d11e9e17d39847ae3dce4 AS go-builder
 
 WORKDIR /app
-
-RUN apk add --no-cache git
 
 COPY /apps/backend/go.mod /apps/backend/go.sum ./
 
