@@ -41,14 +41,15 @@ RUN --mount=type=secret,id=infisical_client_id,env=LOCAL_INFISICAL_CLIENT_ID,req
 
 FROM base AS runner
 
-COPY --from=installer /app/apps/frontend/build/ /app/build/
-COPY --from=installer /app/apps/frontend/package.json /app/
+COPY --from=installer --chmod=755 /app/apps/frontend/build/ /app/build/
+COPY --from=installer --chmod=644 /app/apps/frontend/package.json /app/
 COPY --link --from=installer /app/node_modules /app/node_modules/
 
 RUN test -x /app/node_modules/.bin/react-router-serve && \
     test -f /app/build/server/index.js && \
     test -f /app/node_modules/infisicalLauncher/dist/index.cjs
 
+RUN chmod 755 /app
 USER 1001:1001
 
 EXPOSE 3000
