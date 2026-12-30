@@ -3672,21 +3672,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@uppy/components@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "@uppy/components@npm:2.1.1"
+"@uppy/components@npm:^2.2.1":
+  version: 2.2.1
+  resolution: "@uppy/components@npm:2.2.1"
   dependencies:
     clsx: "npm:^2.1.1"
     dequal: "npm:^2.0.3"
     preact: "npm:^10.29.2"
     pretty-bytes: "npm:^7.1.0"
   peerDependencies:
-    "@uppy/core": ^6.3.1
+    "@uppy/core": ^6.5.0
     "@uppy/google-drive-picker": ^2.0.1
     "@uppy/google-photos-picker": ^2.0.1
-    "@uppy/image-editor": ^5.0.1
-    "@uppy/screen-capture": ^6.0.3
-    "@uppy/webcam": ^6.0.3
+    "@uppy/image-editor": ^5.0.3
+    "@uppy/screen-capture": ^6.0.5
+    "@uppy/webcam": ^6.0.4
   peerDependenciesMeta:
     "@uppy/image-editor":
       optional: true
@@ -3694,25 +3694,24 @@ __metadata:
       optional: true
     "@uppy/webcam":
       optional: true
-  checksum: 10c0/f89a2145eb2962ccbff048d8d9d18af403c036a25d6da3e679ec84652181875e4540af4ad2b06c48dc104b6dad3f6790d3eaca1804d968017b50c42e006fa315
+  checksum: 10c0/362f6d716c4d7db760ff85ba1af59d80332bc5b31eea7b37b7418de7984b30b1f883b3a2fa37aa14eb94ae38e5bcf6f4ea26219efc9ee22c86df0cc42ca9a307
   languageName: node
   linkType: hard
 
 "@uppy/core@npm:^6.3.0":
-  version: 6.3.2
-  resolution: "@uppy/core@npm:6.3.2"
+  version: 6.5.0
+  resolution: "@uppy/core@npm:6.5.0"
   dependencies:
     "@transloadit/prettier-bytes": "npm:^2.0.0"
     classnames: "npm:^2.5.1"
     lodash: "npm:^4.18.1"
     mime-match: "npm:^1.0.2"
-    namespace-emitter: "npm:^2.0.1"
-    nanoid: "npm:^6.0.1"
+    nanoid: "npm:^6.0.2"
     p-queue: "npm:^9.3.3"
     p-retry: "npm:^8.0.0"
     preact: "npm:^10.29.2"
     type-fest: "npm:^5.10.0"
-  checksum: 10c0/cfd1aefc25f64f2c80fd2cf454ad2b300f181da84ac989cdeb4c4a4c5a526b1fba579bc00dfc1993f94c5b4fa1848c8a7b52c9d43468196c63dd998582359417
+  checksum: 10c0/c13a590a00ff58a3536331a385d06eba4ff62dde819d4f44d8de0b3c5f4c7b8fbb7b4e4c146b2ca865d30f438fa2ae2b262638bd15d79623f79f7797bbc3f450
   languageName: node
   linkType: hard
 
@@ -3752,17 +3751,17 @@ __metadata:
   linkType: hard
 
 "@uppy/react@npm:^6.1.0":
-  version: 6.1.1
-  resolution: "@uppy/react@npm:6.1.1"
+  version: 6.2.1
+  resolution: "@uppy/react@npm:6.2.1"
   dependencies:
-    "@uppy/components": "npm:^2.1.1"
+    "@uppy/components": "npm:^2.2.1"
     use-sync-external-store: "npm:^1.6.0"
   peerDependencies:
-    "@uppy/core": ^6.3.1
-    "@uppy/dashboard": ^6.0.3
-    "@uppy/screen-capture": ^6.0.3
-    "@uppy/status-bar": ^6.0.1
-    "@uppy/webcam": ^6.0.3
+    "@uppy/core": ^6.5.0
+    "@uppy/dashboard": ^6.0.5
+    "@uppy/screen-capture": ^6.0.5
+    "@uppy/status-bar": ^6.0.3
+    "@uppy/webcam": ^6.0.4
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
@@ -3774,18 +3773,18 @@ __metadata:
       optional: true
     "@uppy/webcam":
       optional: true
-  checksum: 10c0/34d8822ca2bda1e84f5cba2bfb13d63b27784d90bf603b18d48668deda9dfa54f9ea9a1db99d5fa333b8083368c80755ad32af7379f19c2e85e8ffde02acd798
+  checksum: 10c0/3c083cb6479d9311cd7b045000ff7fa3835def23ecadedb0ad13defe123c0405ad6976652d70eca6178dc9df3fb326f6d058a1891deb8c0562c857ffb50557e5
   languageName: node
   linkType: hard
 
 "@uppy/tus@npm:^6.0.0":
-  version: 6.0.1
-  resolution: "@uppy/tus@npm:6.0.1"
+  version: 6.0.3
+  resolution: "@uppy/tus@npm:6.0.3"
   dependencies:
     tus-js-client: "npm:^4.3.1"
   peerDependencies:
-    "@uppy/core": ^6.3.1
-  checksum: 10c0/e1735a1cda7eb5c6cb27bb07bbf1c81a0ae6897139c234adf0fae090a61f1ead9a62121933e6305463de10334c79244580ee190d02abe47ac48e477eee5a0338
+    "@uppy/core": ^6.5.0
+  checksum: 10c0/4a6792c41b3302f70070bde5227d41fd72a50fcb6eac0589f26df6935248b2a558956121360c36a738c8f0e1a671b100bd08a9bd11c26a2eaccffeaa2730814a
   languageName: node
   linkType: hard
 
@@ -8653,13 +8652,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"namespace-emitter@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "namespace-emitter@npm:2.0.1"
-  checksum: 10c0/847fdc3cc68fc9ba0f8959f240bf530f5c0b33c679079aa7756a39954cfef13f397bb4e4209387032a73f10a73684c75df7c6f60794e03c2b5786eda57bea756
-  languageName: node
-  linkType: hard
-
 "nanoid@npm:^3.3.20":
   version: 3.3.20
   resolution: "nanoid@npm:3.3.20"
@@ -8669,7 +8661,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:^6.0.1, nanoid@npm:^6.0.2":
+"nanoid@npm:^6.0.2":
   version: 6.0.2
   resolution: "nanoid@npm:6.0.2"
   bin:
