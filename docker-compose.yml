@@ -19,6 +19,7 @@ services:
       LOCAL_INFISICAL_CLIENT_ID: ${LOCAL_INFISICAL_CLIENT_ID}
       LOCAL_INFISICAL_CLIENT_SECRET: ${LOCAL_INFISICAL_CLIENT_SECRET}
       LOCAL_INFISICAL_PROJECT_ID: ${LOCAL_INFISICAL_PROJECT_ID}
+      no_proxy: localhost,127.0.0.1,::1,db,redis,minio,backend,video-streaming-service-backend
     restart: always
     ports:
       - 3000:3000
@@ -61,6 +62,7 @@ services:
       LOCAL_INFISICAL_CLIENT_ID: ${LOCAL_INFISICAL_CLIENT_ID}
       LOCAL_INFISICAL_CLIENT_SECRET: ${LOCAL_INFISICAL_CLIENT_SECRET}
       LOCAL_INFISICAL_PROJECT_ID: ${LOCAL_INFISICAL_PROJECT_ID}
+      no_proxy: localhost,127.0.0.1,::1,db,redis,minio,backend,video-streaming-service-backend
     restart: always
     ports:
       - 8080:8080
