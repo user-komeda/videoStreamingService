@@ -110,7 +110,7 @@ ci-run:
 	$(MAKE) compose-build
 ifeq ($(HOST_PLATFORM),Linux-x86_64)
 	@set -eu; \
-	  image=$$($(INFISICAL_COMPOSE) --profile backend config --format json | node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).services.backend.image"); \
+      image="$(COMPOSE_PROJECT_NAME)-backend"; \
 	  id=$$(docker create --entrypoint /bin/true "$$image"); \
 	  tmp=apps/backend/.ci-backend.tmp; \
 	  trap 'docker rm -f "$$id" >/dev/null 2>&1 || true; rm -f "$$tmp"' EXIT; \
