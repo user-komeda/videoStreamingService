@@ -17,8 +17,14 @@ describe('useUploadState', () => {
     callbacks = {}
     const state = {
       totalProgress: 50,
+      currentUploads: {},
       files: {
-        f1: { id: 'f1', name: 'video.mp4', size: 1024 },
+        f1: {
+          id: 'f1',
+          name: 'video.mp4',
+          size: 1024,
+          progress: { uploadComplete: false },
+        },
       },
     }
     mockUppy = {
@@ -36,6 +42,12 @@ describe('useUploadState', () => {
         return mockUppy as Uppy
       }),
       getState: vi.fn().mockReturnValue(state),
+      getFiles: vi.fn().mockReturnValue(Object.values(state.files)),
+      getObjectOfFilesPerState: vi.fn().mockReturnValue({
+        isAllPaused: false,
+        isAllComplete: false,
+        isAllErrored: false,
+      }),
       store: {
         getState: vi.fn().mockReturnValue(state),
         subscribe: vi.fn(() => () => {}),
@@ -80,7 +92,12 @@ describe('useUploadState', () => {
     expect(result.current.step).toBe('form')
     expect(result.current.pct).toBe(50)
     expect(result.current.files).toEqual([
-      { id: 'f1', name: 'video.mp4', size: 1024 },
+      {
+        id: 'f1',
+        name: 'video.mp4',
+        size: 1024,
+        progress: { uploadComplete: false },
+      },
     ])
 
     // handleFormSuccess
@@ -160,11 +177,18 @@ describe('useUploadState', () => {
   it('handles progress fallback safely when totalProgress is undefined', () => {
     const state = {
       totalProgress: undefined,
+      currentUploads: {},
       files: {},
     }
     const emptyUppy = {
       ...mockUppy,
       getState: vi.fn().mockReturnValue(state),
+      getFiles: vi.fn().mockReturnValue([]),
+      getObjectOfFilesPerState: vi.fn().mockReturnValue({
+        isAllPaused: false,
+        isAllComplete: false,
+        isAllErrored: false,
+      }),
       store: {
         getState: vi.fn().mockReturnValue(state),
         subscribe: vi.fn(() => () => {}),

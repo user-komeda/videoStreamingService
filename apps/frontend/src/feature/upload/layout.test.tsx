@@ -17,6 +17,19 @@ vi.mock('@uppy/core', () => {
       use() {
         return this
       }
+      getObjectOfFilesPerState() {
+        return {
+          isAllPaused: false,
+          isAllComplete: false,
+          isAllErrored: false,
+        }
+      }
+      getState() {
+        return { currentUploads: {}, totalProgress: 0 }
+      }
+      getFiles() {
+        return []
+      }
       on(event: string, cb: (file: { id: string; data: unknown }) => void) {
         if (event === 'file-added') {
           capturedFileAddedCallback = cb
