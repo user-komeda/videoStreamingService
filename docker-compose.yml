@@ -157,9 +157,11 @@ services:
     image: quay.io/minio/aistor/minio:latest@sha256:107cf2014a9583c74c11e3cdbd6903d89c2244355886b89ce532f4ecae9c23f3
     restart: "no"
     environment:
-      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
-      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
-      MINIO_BUCKET: ${MINIO_BUCKET}
+     MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+     MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
+     MINIO_BUCKET: ${MINIO_BUCKET}
+     NO_PROXY: minio,localhost,127.0.0.1
+     no_proxy: minio,localhost,127.0.0.1
     depends_on:
       minio:
         condition: service_healthy
