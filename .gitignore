@@ -7,3 +7,5 @@ apps/frontend/.gitignore
 /.idea
 
 /NUL
+/.ci-backend-pruned/
+/apps/backend/.ci-backend*

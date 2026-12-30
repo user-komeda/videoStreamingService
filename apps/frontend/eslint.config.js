@@ -3,13 +3,13 @@ import pluginQuery from '@tanstack/eslint-plugin-query'
 import vitest from '@vitest/eslint-plugin'
 import prettier from 'eslint-config-prettier'
 import turboConfig from 'eslint-config-turbo/flat'
-import importPlugin from 'eslint-plugin-import'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import { flatConfigs as importPluginConfigs } from 'eslint-plugin-import-x'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths'
 import reactPlugin from 'eslint-plugin-react'
-import reactCompiler from 'eslint-plugin-react-compiler'
 import reactHooks from 'eslint-plugin-react-hooks'
-// eslint-disable-next-line import/no-named-as-default
+// eslint-disable-next-line import-x/no-named-as-default
 import reactRefresh from 'eslint-plugin-react-refresh'
 import testingLibrary from 'eslint-plugin-testing-library'
 import unusedImports from 'eslint-plugin-unused-imports'
@@ -30,11 +30,10 @@ export default tseslint.config(
   {
     extends: [
       js.configs.recommended,
-      // eslint-disable-next-line import/no-named-as-default-member
+      // eslint-disable-next-line import-x/no-named-as-default-member
       ...tseslint.configs.recommendedTypeChecked,
-      reactCompiler.configs.recommended,
-      importPlugin.flatConfigs.recommended,
-      importPlugin.flatConfigs.typescript,
+      importPluginConfigs.recommended,
+      importPluginConfigs.typescript,
       ...turboConfig,
       ...pluginQuery.configs['flat/recommended'],
       testingLibrary.configs['flat/react'],
@@ -44,10 +43,8 @@ export default tseslint.config(
       react: {
         version: 'detect',
       },
-      'import/resolver': {
-        typescript: true,
-      },
-      'import/internal-regex': '^~/',
+      'import-x/resolver-next': [createTypeScriptImportResolver()],
+      'import-x/internal-regex': '^~/',
     },
     files: ['**/*.{ts,tsx,js}'],
     languageOptions: {
@@ -126,7 +123,7 @@ export default tseslint.config(
       ],
 
       // インポート順序
-      'import/order': [
+      'import-x/order': [
         'error',
         {
           groups: [
@@ -204,7 +201,7 @@ export default tseslint.config(
   },
   {
     files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
-    // eslint-disable-next-line import/no-named-as-default-member
+    // eslint-disable-next-line import-x/no-named-as-default-member
     ...tseslint.configs.disableTypeChecked,
   },
   {

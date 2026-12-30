@@ -1,4 +1,3 @@
-/* eslint-disable import/no-named-as-default, import/no-named-as-default-member -- hls.js exports class default and static members */
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
 

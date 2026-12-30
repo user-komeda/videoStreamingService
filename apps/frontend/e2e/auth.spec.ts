@@ -27,7 +27,6 @@ test.describe('Authentication Flow', () => {
     await expect(submitButton).toBeEnabled()
     await submitButton.click()
 
-    
     await expect
       .poll(
         async () => {
@@ -38,10 +37,9 @@ test.describe('Authentication Flow', () => {
       )
       .toBe(true)
 
-    await expect(page).toHaveURL(
-      (url) => url.pathname === '/',
-      { timeout: 30000 },
-    )
+    await expect(page).toHaveURL((url) => url.pathname === '/', {
+      timeout: 30000,
+    })
 
     // セッションCookieが設定されていることを確認
     const cookies = await page.context().cookies()

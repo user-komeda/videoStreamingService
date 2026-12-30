@@ -8,6 +8,8 @@ else
     RM := rm -f
 endif
 
+BACKEND_COMMAND ?= go run main.go
+
 GOPATH_BIN := $(shell go env GOPATH)/bin
 
 export GOLANGCI_LINT_CACHE ?= $(shell go env GOCACHE)/golangci-lint
@@ -22,10 +24,10 @@ ATLAS_CONFIG := file://./db/atlas.hcl
 INFISICAL_LAUNCHER := node ../../node_modules/infisicalLauncher/dist/index.cjs --path=/videoStreaming/backend/local
 
 .PHONY: prepare-lint prepare-migrate lint fmt migrate-diff migrate-apply clean-lint clean-migrate \
-        dev test swagger migrate-hash
+        dev test swagger migrate-hash fmt-check
 
 dev:
-	$(INFISICAL_LAUNCHER) -- go run main.go
+	$(INFISICAL_LAUNCHER) -- $(BACKEND_COMMAND)
 
 test:
 	$(INFISICAL_LAUNCHER) -- go test -p=1 -count=1 -coverprofile=coverage.out ./...
@@ -38,7 +40,8 @@ migrate-hash: prepare-migrate
 	$(INFISICAL_LAUNCHER) -- $(ATLAS) migrate hash --env local --config $(ATLAS_CONFIG)
 
 # ---- LINT / FMT 用 ----
-prepare-lint: install-lint
+prepare-lint:
+	@node -e "const r=require('node:child_process').spawnSync(process.argv[1],['version'],{encoding:'utf8'});process.exit(r.status===0&&r.stdout.split(/\s+/).some(v=>v.replace(/^v/,'')===process.argv[2].replace(/^v/,''))?0:1)" "$(GOLANGCI_LINT)" "$(GOLANGCI_LINT_VERSION)" || $(MAKE) install-lint
 
 install-lint:
 ifeq ($(OS),Windows_NT)
@@ -51,10 +54,13 @@ else
 endif
 
 lint:
-	$(GOLANGCI_LINT) run -c .golangci.yml
+	$(GOLANGCI_LINT) run --concurrency=4 -c .golangci.yml
 
 fmt:
 	$(GOLANGCI_LINT) fmt
+
+fmt-check:
+	@node -e "const r=require('node:child_process').spawnSync(process.argv[1],['fmt','--diff'],{encoding:'utf8'});process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');process.exit(r.status===0&&!r.stdout.trim()?0:1)" "$(GOLANGCI_LINT)"
 
 # ---- MIGRATION 用 ----
 prepare-migrate: install-atlas
