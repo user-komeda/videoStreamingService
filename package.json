@@ -34,6 +34,6 @@
   "resolutions": {
     "chrome-launcher@npm:^0.13.4": "patch:chrome-launcher@npm%3A1.2.1#~/.yarn/patches/chrome-launcher-npm-1.2.1-4db2d4d499.patch",
     "chrome-launcher@npm:^1.2.0": "patch:chrome-launcher@npm%3A1.2.1#~/.yarn/patches/chrome-launcher-npm-1.2.1-4db2d4d499.patch",
-    "tar": "8.2.2"
+    "tar": "8.2.3"
   }
 }
