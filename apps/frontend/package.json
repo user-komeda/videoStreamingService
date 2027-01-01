@@ -75,7 +75,7 @@
     "@vitest/eslint-plugin": "1.6.29",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
-    "eslint-config-turbo": "2.11.17",
+    "eslint-config-turbo": "2.11.18",
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-jsx-a11y": "6.10.2",
