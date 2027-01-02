@@ -6228,7 +6228,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:^4.20.5":
+"eslint-plugin-import-x@npm:4.20.5":
   version: 4.20.5
   resolution: "eslint-plugin-import-x@npm:4.20.5"
   dependencies:
@@ -7036,7 +7036,7 @@ __metadata:
     eslint-config-prettier: "npm:10.2.0"
     eslint-config-turbo: "npm:2.11.18"
     eslint-import-resolver-typescript: "npm:4.4.6"
-    eslint-plugin-import-x: "npm:^4.20.5"
+    eslint-plugin-import-x: "npm:4.20.5"
     eslint-plugin-jsx-a11y: "npm:6.10.2"
     eslint-plugin-no-relative-import-paths: "npm:1.7.3"
     eslint-plugin-react: "npm:7.37.5"
