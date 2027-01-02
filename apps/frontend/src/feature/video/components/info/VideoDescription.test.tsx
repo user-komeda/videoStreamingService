@@ -20,7 +20,7 @@ describe('VideoDescription', () => {
   it('renders collapsed description and handles toggle expansion', async () => {
     const user = userEvent.setup()
     const setIsExpanded =
-      vi.fn<(action: React.SetStateAction<boolean>) => void>()
+      vi.fn<(_action: React.SetStateAction<boolean>) => void>()
     const { rerender } = render(
       <VideoDescription
         video={mockVideo}

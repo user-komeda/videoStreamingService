@@ -37,7 +37,7 @@ describe('UploadFormInputs', () => {
         children,
         name,
       }: {
-        children: (field: unknown) => React.ReactNode
+        children: (_field: unknown) => React.ReactNode
         name: string
       }) =>
         children({
@@ -52,7 +52,7 @@ describe('UploadFormInputs', () => {
       Subscribe: ({
         children,
       }: {
-        children: (val: [boolean, boolean, string]) => React.ReactNode
+        children: (_val: [boolean, boolean, string]) => React.ReactNode
       }) => children([true, true, 'Test Title']),
     } as unknown as Parameters<typeof SubmitFormField>[0]['form']
 

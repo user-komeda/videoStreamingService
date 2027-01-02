@@ -60,4 +60,4 @@ This is a video streaming service monorepo managed with TurboRepo and Yarn Works
   - **ストリーミング再生**: HLS ストリーミング再生には `hls.js` を利用し、`useHls` フック経由で制御する。
   - **再開可能アップロード**: バックエンドの TUS サーバーと連携し、`@uppy/core` および `@uppy/tus` を利用したチャンクアップロードを行う。
 - **コードスタイル & 品質**:
-  - Prettier および ESLint（Flat Config）による静的解析・フォーマット。
+  - Oxlint による静的解析と Oxfmt によるフォーマット。

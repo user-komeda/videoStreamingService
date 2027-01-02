@@ -9,7 +9,7 @@ import type { FileItem } from '~/feature/upload/hooks/useUploadState'
 
 type UploadFileListProps = {
   files: FileItem[]
-  onRemoveFile: (fileId: string) => void
+  onRemoveFile: (_fileId: string) => void
 }
 
 const FileItemRow = ({
@@ -17,7 +17,7 @@ const FileItemRow = ({
   onSelect,
 }: {
   file: FileItem
-  onSelect: (file: FileItem) => void
+  onSelect: (_file: FileItem) => void
 }) => {
   const sizeMb = Math.round(file.size ? file.size / 1024 / 1024 : 0)
   return (

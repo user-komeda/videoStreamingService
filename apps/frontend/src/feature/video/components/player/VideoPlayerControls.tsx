@@ -24,7 +24,7 @@ const ProgressBar = ({
 }: {
   duration: number
   currentTime: number
-  onSeek: (e: ChangeEvent<HTMLInputElement>) => void
+  onSeek: (_e: ChangeEvent<HTMLInputElement>) => void
 }) => (
   <input
     type="range"

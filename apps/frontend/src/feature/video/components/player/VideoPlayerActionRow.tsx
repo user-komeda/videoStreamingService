@@ -43,7 +43,7 @@ export const VolumeControl = ({
   isMuted: boolean
   volume: number
   onToggleMute: () => void
-  onVolumeChange: (e: ChangeEvent<HTMLInputElement>) => void
+  onVolumeChange: (_e: ChangeEvent<HTMLInputElement>) => void
 }) => (
   <div className="flex items-center gap-1.5">
     <Button

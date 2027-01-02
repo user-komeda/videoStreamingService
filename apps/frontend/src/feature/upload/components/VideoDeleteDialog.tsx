@@ -19,7 +19,7 @@ const DeleteNotice = ({
 }: {
   title?: string
   understood: boolean
-  setUnderstood: (v: boolean) => void
+  setUnderstood: (_v: boolean) => void
 }) => (
   <>
     <p className="text-muted-foreground mt-3 text-sm">

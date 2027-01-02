@@ -10,7 +10,7 @@ export type FileItem = { id: string; name: string; size?: number | null }
 
 const useUppyLifecycle = (
   uppy: Uppy | undefined,
-  setStep: (step: Step) => void,
+  setStep: (_step: Step) => void,
 ) => {
   const queryClient = useQueryClient()
 

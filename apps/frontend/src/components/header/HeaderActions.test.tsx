@@ -11,7 +11,7 @@ describe('HeaderActions', () => {
     const user = userEvent.setup()
     const onToggleLogin = vi.fn()
     const setIsMenuOpen =
-      vi.fn<(action: React.SetStateAction<boolean>) => void>()
+      vi.fn<(_action: React.SetStateAction<boolean>) => void>()
 
     render(
       <HeaderActions
@@ -31,7 +31,7 @@ describe('HeaderActions', () => {
     const user = userEvent.setup()
     const onToggleLogin = vi.fn()
     const setIsMenuOpen =
-      vi.fn<(action: React.SetStateAction<boolean>) => void>()
+      vi.fn<(_action: React.SetStateAction<boolean>) => void>()
 
     const { rerender } = render(
       <HeaderActions

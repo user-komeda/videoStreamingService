@@ -126,7 +126,7 @@
         "!$TURBO_ROOT$/apps/backend/README.md", "!src/**/*.test.ts", "!src/**/*.test.tsx",
         "!src/**/*.spec.ts", "!src/**/*.spec.tsx", "!playwright.config.*", "!e2e/**",
         "!playwright/**", "!vitest.config.*", "!eslint.config.*", "!.eslintrc*", "!.eslintignore",
-        "!prettier.config.*", "!.prettierrc*", "!.prettierignore"
+        "!oxfmt.config.*", "!.oxfmtrc*"
       ],
       "env": [
         "GOFLAGS", "GOOS", "GOARCH", "GOAMD64", "CGO_ENABLED", "GOTOOLCHAIN",

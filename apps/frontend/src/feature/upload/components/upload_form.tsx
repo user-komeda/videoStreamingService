@@ -15,7 +15,7 @@ import { useUploadForm } from '~/feature/upload/hooks/useUploadForm'
 import type { VideoActionResult } from '~/feature/video/types/type'
 
 type Props = {
-  onSuccess: (videoId: string) => void
+  onSuccess: (_videoId: string) => void
 }
 
 // 送信時・サーバーエラー（onSubmit エラー）のみを Alert として表示

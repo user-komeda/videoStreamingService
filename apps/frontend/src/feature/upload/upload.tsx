@@ -16,13 +16,13 @@ import type { Meta } from '@uppy/core'
 type RenderItemProps = {
   step: Step
   form: {
-    onSuccess: (videoId: string) => void
+    onSuccess: (_videoId: string) => void
   }
   upload: {
     files: FileItem[]
     pct: number
     uppy: Uppy<Meta, Record<string, never>> | undefined
-    onRemoveFile: (fileId: string) => void
+    onRemoveFile: (_fileId: string) => void
   }
   completed: {
     filesCount: number

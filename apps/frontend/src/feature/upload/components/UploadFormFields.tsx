@@ -37,7 +37,7 @@ interface StringFieldProps extends FieldMeta {
   name: string
   value: string
   onBlur: () => void
-  onChange: (value: string) => void
+  onChange: (_value: string) => void
 }
 
 export const TitleField = (props: StringFieldProps) => (
@@ -82,7 +82,7 @@ interface VisibilityFieldProps extends FieldMeta {
   name: string
   value: VideoVisibility
   onBlur: () => void
-  onChange: (value: VideoVisibility) => void
+  onChange: (_value: VideoVisibility) => void
 }
 
 export const VisibilityField = (props: VisibilityFieldProps) => (

@@ -10,8 +10,8 @@ import type { VideoResponse } from '~/api/generated/models'
 
 type Props = {
   video: VideoResponse
-  onEdit: (video: VideoResponse) => void
-  onDelete: (video: VideoResponse) => void
+  onEdit: (_video: VideoResponse) => void
+  onDelete: (_video: VideoResponse) => void
 }
 
 const getVisibilityBadge = (visibility?: string) => {
@@ -33,8 +33,8 @@ const RowActions = ({
   onDelete,
 }: {
   video: VideoResponse
-  onEdit: (video: VideoResponse) => void
-  onDelete: (video: VideoResponse) => void
+  onEdit: (_video: VideoResponse) => void
+  onDelete: (_video: VideoResponse) => void
 }) => (
   <div className="flex items-center justify-end gap-1">
     {video.id && (
