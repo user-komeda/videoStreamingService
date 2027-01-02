@@ -5,8 +5,8 @@ import type { VideoResponse } from '~/api/generated/models'
 type Props = {
   videos: VideoResponse[]
   isLoading: boolean
-  onEdit: (video: VideoResponse) => void
-  onDelete: (video: VideoResponse) => void
+  onEdit: (_video: VideoResponse) => void
+  onDelete: (_video: VideoResponse) => void
 }
 
 const EmptyTableRow = ({ message }: { message: string }) => (

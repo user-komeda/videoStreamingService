@@ -13,7 +13,7 @@ const setMediaTime = (el: HTMLVideoElement | null, time: number) => {
 const seekVideo = (
   el: HTMLVideoElement | null,
   e: ChangeEvent<HTMLInputElement>,
-  setCurrentTime: (time: number) => void,
+  setCurrentTime: (_time: number) => void,
 ) => {
   const time = Number(e.target.value)
   setMediaTime(el, time)
@@ -22,7 +22,7 @@ const seekVideo = (
 
 const playOrPause = (
   video: HTMLVideoElement | null,
-  setIsPlaying: (playing: boolean) => void,
+  setIsPlaying: (_playing: boolean) => void,
 ) => {
   if (!video) {
     return

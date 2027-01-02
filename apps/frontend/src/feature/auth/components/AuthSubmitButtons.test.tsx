@@ -14,7 +14,7 @@ describe('AuthSubmitButtons', () => {
       Subscribe: ({
         children,
       }: {
-        children: (state: {
+        children: (_state: {
           canSubmit: boolean
           isSubmitting: boolean
           values: { email: string; password: string }
@@ -31,7 +31,7 @@ describe('AuthSubmitButtons', () => {
       Subscribe: ({
         children,
       }: {
-        children: (state: {
+        children: (_state: {
           canSubmit: boolean
           isSubmitting: boolean
           values: { email: string; password: string }
@@ -71,7 +71,7 @@ describe('AuthSubmitButtons', () => {
         Subscribe: ({
           children,
         }: {
-          children: (state: {
+          children: (_state: {
             canSubmit: boolean
             isSubmitting: boolean
             values: { email: string; password: string }
@@ -88,7 +88,7 @@ describe('AuthSubmitButtons', () => {
         Subscribe: ({
           children,
         }: {
-          children: (state: {
+          children: (_state: {
             canSubmit: boolean
             isSubmitting: boolean
             values: { email: string; password: string }

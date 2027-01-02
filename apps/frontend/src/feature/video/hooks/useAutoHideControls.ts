@@ -5,7 +5,7 @@ interface AutoHideOptions {
   el: HTMLElement
   isPlaying: boolean
   hideDelay: number
-  setShowControls: (show: boolean) => void
+  setShowControls: (_show: boolean) => void
   timeoutRef: { current: NodeJS.Timeout | null }
 }
 

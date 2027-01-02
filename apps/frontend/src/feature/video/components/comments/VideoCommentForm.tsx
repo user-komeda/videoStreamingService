@@ -3,7 +3,7 @@ import { Input } from '~/components/ui/input'
 import { useCommentForm } from '~/feature/video/hooks/useCommentForm'
 
 interface VideoCommentFormProps {
-  onSubmit: (content: string) => void
+  onSubmit: (_content: string) => void
 }
 
 const CommentFormActions = ({

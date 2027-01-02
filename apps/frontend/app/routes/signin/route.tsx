@@ -27,7 +27,10 @@ const handleSignIn = async (
   const { sessionId } = await createSession(res.data.user_id)
   const cookieHeader = `sessionId=${sessionId}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`
 
-  const redirectFn = redirect as (url: string, init?: ResponseInit) => Response
+  const redirectFn = redirect as (
+    _url: string,
+    _init?: ResponseInit,
+  ) => Response
   return redirectFn('/', {
     headers: {
       'Set-Cookie': cookieHeader,

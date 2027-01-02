@@ -7,7 +7,7 @@ export const EditTitleField = ({
   setTitle,
 }: {
   title: string
-  setTitle: (v: string) => void
+  setTitle: (_v: string) => void
 }) => (
   <div>
     <label htmlFor="edit-title" className="text-foreground text-sm font-medium">
@@ -29,7 +29,7 @@ export const EditDescriptionField = ({
   setDescription,
 }: {
   description: string
-  setDescription: (v: string) => void
+  setDescription: (_v: string) => void
 }) => (
   <div>
     <label
@@ -54,7 +54,7 @@ export const EditVisibilityField = ({
   setVisibility,
 }: {
   visibility: VideoVisibility
-  setVisibility: (v: VideoVisibility) => void
+  setVisibility: (_v: VideoVisibility) => void
 }) => (
   <div>
     <label

@@ -18,7 +18,7 @@ export const UploadArea = ({
   files: FileItem[]
   pct: number
   uppy: Uppy<Meta, Record<string, never>> | undefined
-  onRemoveFile: (fileId: string) => void
+  onRemoveFile: (_fileId: string) => void
 }) => {
   const { getRootProps, getInputProps } = useDropzone({ noClick: false })
 

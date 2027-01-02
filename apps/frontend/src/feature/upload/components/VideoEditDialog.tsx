@@ -12,7 +12,7 @@ type Props = {
   video: VideoResponse | null
   isOpen: boolean
   isUpdating: boolean
-  onConfirm: (data: {
+  onConfirm: (_data: {
     title: string
     description: string
     visibility: VideoVisibility
@@ -51,7 +51,7 @@ const EditForm = ({
   formState: ReturnType<typeof useEditFormState>
   isUpdating: boolean
   onClose: () => void
-  onSubmit: (e: React.FormEvent) => void
+  onSubmit: (_e: React.FormEvent) => void
 }) => (
   <form onSubmit={onSubmit} className="mt-4 space-y-4">
     <EditTitleField title={formState.title} setTitle={formState.setTitle} />

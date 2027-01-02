@@ -3,7 +3,7 @@ import { Button } from '~/components/ui/button'
 interface RelatedVideoFiltersProps {
   categories?: string[]
   selectedCategory: string
-  onSelectCategory: (category: string) => void
+  onSelectCategory: (_category: string) => void
 }
 
 export const RelatedVideoFilters = ({

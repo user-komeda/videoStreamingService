@@ -7,7 +7,7 @@ import Layout from '~/feature/upload/layout'
 import { createUppy, getVideoDurationMs } from '~/feature/upload/uppy'
 
 let capturedFileAddedCallback:
-  ((file: { id: string; data: unknown }) => void) | null = null
+  ((_file: { id: string; data: unknown }) => void) | null = null
 
 const mockSetFileMeta = vi.fn()
 
@@ -30,7 +30,7 @@ vi.mock('@uppy/core', () => {
       getFiles() {
         return []
       }
-      on(event: string, cb: (file: { id: string; data: unknown }) => void) {
+      on(event: string, cb: (_file: { id: string; data: unknown }) => void) {
         if (event === 'file-added') {
           capturedFileAddedCallback = cb
         }

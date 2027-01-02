@@ -36,7 +36,7 @@ interface StringFieldProps extends FieldMeta {
   name: string
   value: string
   onBlur: () => void
-  onChange: (value: string) => void
+  onChange: (_value: string) => void
 }
 
 export const EmailField = (props: StringFieldProps) => (

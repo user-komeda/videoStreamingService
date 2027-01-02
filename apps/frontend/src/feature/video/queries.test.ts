@@ -22,7 +22,7 @@ describe('video queries', () => {
       } as unknown as never)
 
       const options = videoListQuery()
-      const queryFn = options.queryFn as (ctx: {
+      const queryFn = options.queryFn as (_ctx: {
         signal?: AbortSignal
       }) => Promise<unknown>
       const res = await queryFn({})
@@ -37,7 +37,7 @@ describe('video queries', () => {
       } as unknown as never)
 
       const options = videoListQuery()
-      const queryFn = options.queryFn as (ctx: {
+      const queryFn = options.queryFn as (_ctx: {
         signal?: AbortSignal
       }) => Promise<unknown>
       const res = await queryFn({})
@@ -51,7 +51,7 @@ describe('video queries', () => {
       )
 
       const options = videoListQuery()
-      const queryFn = options.queryFn as (ctx: {
+      const queryFn = options.queryFn as (_ctx: {
         signal?: AbortSignal
       }) => Promise<unknown>
       const res = await queryFn({})
@@ -69,7 +69,7 @@ describe('video queries', () => {
       } as unknown as never)
 
       const options = videoDetailQuery('vid-123')
-      const queryFn = options.queryFn as (ctx: {
+      const queryFn = options.queryFn as (_ctx: {
         signal?: AbortSignal
       }) => Promise<unknown>
       const res = await queryFn({})
@@ -87,7 +87,7 @@ describe('video queries', () => {
       } as unknown as never)
 
       const options = videoDetailQuery('vid-999')
-      const queryFn = options.queryFn as (ctx: {
+      const queryFn = options.queryFn as (_ctx: {
         signal?: AbortSignal
       }) => Promise<unknown>
       const res = await queryFn({})
@@ -101,7 +101,7 @@ describe('video queries', () => {
       )
 
       const options = videoDetailQuery('vid-999')
-      const queryFn = options.queryFn as (ctx: {
+      const queryFn = options.queryFn as (_ctx: {
         signal?: AbortSignal
       }) => Promise<unknown>
       const res = await queryFn({})

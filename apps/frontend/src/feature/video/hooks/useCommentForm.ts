@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 interface UseCommentFormProps {
-  onSubmit: (content: string) => void
+  onSubmit: (_content: string) => void
 }
 
 export const useCommentForm = ({ onSubmit }: UseCommentFormProps) => {

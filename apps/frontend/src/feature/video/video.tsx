@@ -22,7 +22,7 @@ const VideoMainContent = ({
 }: {
   video: VideoResponse
   isExpanded: boolean
-  setIsExpanded: (expanded: boolean | ((prev: boolean) => boolean)) => void
+  setIsExpanded: (_expanded: boolean | ((_prev: boolean) => boolean)) => void
 }) => (
   <div className="min-w-0 flex-1 space-y-4">
     <VideoPlayer

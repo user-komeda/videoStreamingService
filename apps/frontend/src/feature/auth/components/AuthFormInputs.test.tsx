@@ -43,7 +43,7 @@ describe('AuthFormInputs', () => {
   })
 
   it('executes field validators for Email, SignInPassword, and SignUpPassword', () => {
-    type ValidatorFn = (args: { value: string }) => string | undefined
+    type ValidatorFn = (_args: { value: string }) => string | undefined
 
     const capturedValidators: Record<string, ValidatorFn> = {}
 
@@ -53,7 +53,7 @@ describe('AuthFormInputs', () => {
         name,
         validators,
       }: {
-        children: (field: unknown) => React.ReactNode
+        children: (_field: unknown) => React.ReactNode
         name: string
         validators?: { onChange: ValidatorFn }
       }) => {
@@ -103,7 +103,7 @@ describe('AuthFormInputs', () => {
         name,
         validators,
       }: {
-        children: (field: unknown) => React.ReactNode
+        children: (_field: unknown) => React.ReactNode
         name: string
         validators?: { onChange: ValidatorFn }
       }) => {
@@ -142,7 +142,7 @@ describe('AuthFormInputs', () => {
         name,
         validators,
       }: {
-        children: (field: unknown) => React.ReactNode
+        children: (_field: unknown) => React.ReactNode
         name: string
         validators?: { onChange: ValidatorFn }
       }) => {

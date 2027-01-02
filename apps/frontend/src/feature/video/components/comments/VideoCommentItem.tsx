@@ -14,7 +14,7 @@ interface CommentItem {
 
 interface VideoCommentItemProps {
   comment: CommentItem
-  onToggleLike: (commentId: string) => void
+  onToggleLike: (_commentId: string) => void
 }
 
 const CommentReactions = ({ comment, onToggleLike }: VideoCommentItemProps) => (

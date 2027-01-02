@@ -10,7 +10,7 @@ import { useUploadState } from '~/feature/upload/hooks/useUploadState'
 import type Uppy from '@uppy/core'
 
 describe('useUploadState', () => {
-  let callbacks: Record<string, ((...args: unknown[]) => void)[]> = {}
+  let callbacks: Record<string, ((..._args: unknown[]) => void)[]> = {}
   let mockUppy: Partial<Uppy>
 
   beforeEach(() => {
@@ -28,14 +28,14 @@ describe('useUploadState', () => {
       },
     }
     mockUppy = {
-      on: vi.fn((event: string, callback: (...args: unknown[]) => void) => {
+      on: vi.fn((event: string, callback: (..._args: unknown[]) => void) => {
         if (!callbacks[event]) {
           callbacks[event] = []
         }
         callbacks[event].push(callback)
         return mockUppy as Uppy
       }),
-      off: vi.fn((event: string, callback: (...args: unknown[]) => void) => {
+      off: vi.fn((event: string, callback: (..._args: unknown[]) => void) => {
         callbacks[event] = (callbacks[event] || []).filter(
           (cb) => cb !== callback,
         )
